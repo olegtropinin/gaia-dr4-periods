@@ -18,9 +18,9 @@ ax.scatter(g.period_h, g.esa_p, s=1.5, c=GREY, lw=0, rasterized=True, label=f"ag
 x = np.linspace(48 / 24, 48 / .45, 200000); X = 48 / x; lab = {}
 for nm, y in (("$F_{ours}$−12", X - 12), ("$F_{ours}$−16", X - 16), ("12−$F_{ours}$", 12 - X), ("16−$F_{ours}$", 16 - X), ("28−$F_{ours}$", 28 - X)):
     p = np.where((y > 48 / 9000) & (y < 48 / 2.3), 48 / np.where(y == 0, np.nan, y), np.nan); dash = nm[0] != "$"; ax.plot(x, p, c=INK, lw=.6, ls=(0, (3, 2)) if dash else "-", zorder=1.5, label={"$F_{ours}$−12": "curves: $F_{ESA} = F_{ours} - k$", "12−$F_{ours}$": "curves: $F_{ESA} = k - F_{ours}$"}.get(nm))
-for t, xy, tx in (("$F_{ours}-12$", (3.9, 156), (5.2, 900)), ("$F_{ours}-16$", (2.9, 87), (1.24, 300)), ("$28-F_{ours}$", (2.33, 6.49), (1.24, 3.2))): ax.annotate(t, xy, tx, fontsize=7, color=INK, arrowprops=dict(arrowstyle="-", lw=.5, color=INK2, shrinkA=0, shrinkB=0), ha="left", va="center")
-ax.text(97, 5.2, "$12-F_{ours}$", fontsize=7, ha="right", va="center"); ax.text(97, 2.62, "$16-F_{ours}$", fontsize=7, ha="right", va="center")
-ax.set(xscale="log", yscale="log", xlim=(1.2, 100), ylim=(2.2, 9000), xlabel="This work: rotation period (h)", ylabel="ESA DR4: rotation period (h)")
+for t, xy, tx in (("$F_{ours}-12$", (3.9, 156), (5.2, 900)), ("$F_{ours}-16$", (2.9, 87), (1.24, 300)), ("$28-F_{ours}$", (3.2, 3.69), (1.33, 2.25))): ax.annotate(t, xy, tx, fontsize=7, color=INK, arrowprops=dict(arrowstyle="-", lw=.5, color=INK2, shrinkA=0, shrinkB=0), ha="left", va="center")
+ax.text(97, 5.2, "$12-F_{ours}$", fontsize=7, ha="right", va="center"); ax.text(97, 2.35, "$16-F_{ours}$", fontsize=7, ha="right", va="center")
+ax.set(xscale="log", yscale="log", xlim=(1.2, 100), ylim=(1.8, 9000), xlabel="This work: rotation period (h)", ylabel="ESA DR4: rotation period (h)")
 for s, t in ((ax.xaxis, [2, 3, 5, 10, 20, 50, 100]), (ax.yaxis, [3, 10, 30, 100, 300, 1000, 3000])): s.set_major_locator(matplotlib.ticker.FixedLocator(t)); s.set_minor_locator(matplotlib.ticker.NullLocator()); s.set_major_formatter(plain)
 h, l = ax.get_legend_handles_labels(); ax.legend(h, l, loc="lower center", bbox_to_anchor=(.45, 1.0), frameon=False, markerscale=2.2, handletextpad=.5, handlelength=1.8, borderaxespad=.1, labelspacing=.25); save(f, "fig_a_period_period")
 a[["period_h", "esa_p", "conf", "alias"]].to_csv(TAB + "/fig_a_data.csv")
