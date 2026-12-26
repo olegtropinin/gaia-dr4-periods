@@ -13,7 +13,7 @@ from astropy.coordinates import get_body_barycentric
 import astropy.units as u
 import tess_stars2px as ts
 
-sys.path.insert(0, "/Users/oleg/work/asteroid-research-workdir/dr3")
+sys.path.insert(0, "code")   # geom.py
 from geom import load_elements, kepler_positions, EC2EQ  # noqa: E402
 
 sample, out = sys.argv[1], sys.argv[2]

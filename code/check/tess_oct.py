@@ -1,6 +1,6 @@
 """October 2026 TESS photometry (thresholds frozen then) against the DR4 tier-A and ESA periods."""
 import pandas as pd
-W="/Users/oleg/work/asteroid-research-workdir/dr4/"; T="/Users/oleg/work/gaia-tess-check/frozen/"
+W=""; T=__import__("os").environ.get("DR4_REPO", ".") + "/code/tess/frozen/"   # cwd = work directory
 a=pd.read_csv(W+"catalog_v4.csv").set_index("number"); a["E"]=a.esa_dr4_period_h.abs(); eq=lambda x,y:(x/y-1).abs()<.03
 c=pd.read_csv(T+"candidates_tess.csv").set_index("number"); a=a.join(c.p_tess,how="inner"); print("TESS detections in DR4 catalogue",len(a),"tier A",(a.tier=="A").sum())
 A=a[a.tier=="A"]; print("tier A vs TESS",eq(A.period_h,A.p_tess).sum(),len(A)); k=A.E.notna()&~eq(A.period_h,A.E); X=A[k]; Y=A[A.E.notna()&~k]; Z=A[A.E.isna()]

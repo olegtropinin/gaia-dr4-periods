@@ -1,0 +1,122 @@
+commit fe8c27cdc80ba87503858697568326d457562ea4
+Author: Oleg Tropynin
+Date:   2026-12-26 02:56:40 +0500
+
+    Freeze DR4 Protocol and Pipeline Before Any Period Search
+    
+    Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+diff --git a/PROTOCOL.md b/PROTOCOL.md
+new file mode 100644
+index 0000000..8432a74
+--- /dev/null
++++ b/PROTOCOL.md
+@@ -0,0 +1,17 @@
++# Gaia DR4 rotation periods: protocol (written 2026-12-26 02:56:40 +0500, before any DR4 period search)
++
++Pipeline v3, frozen on DR3 (period3.py, calibrate2.py, choose_threshold.py unchanged). Only the input reader changes.
++
++1. Input: gaiadr4.sso_observation, one row per (source_id, transit_id); numbers from gaiadr4.sso_source. No filter
++   beyond v3 (g_flux > 0, >= 25 transits after clipping).
++2. Calibration on LCDB U>=2, same TUNE/TEST hash. TEST is only reported.
++3. Tier A threshold: the unchanged null-test rule (noise <= 5 % of the uncatalogued tier A; white and 1-day block nulls).
++4. Already seen before this file was written: ESA DR4 periods agree with LCDB for 68.2 % (3 % tolerance), with our DR3
++   tier A for 95.5 %, with our 861 DR3 novel periods for 710 of 773. No DR4 photometry had been fitted.
++5. Questions, in order:
++   Q1 TEST precision and recall of DR4 tier A against DR3 v3 (89.3 %, 1303/1459).
++   Q2 On the same TEST asteroids: our tier A versus the ESA period.
++   Q3 When ours and ESA agree / disagree, how often is each right (LCDB TEST)?
++   Q4 Tier A periods for asteroids with no ESA DR4 period: count, TEST precision of the same kind of object.
++6. "New" means absent from LCDB, the six catalogues, ESA DR4 and our DR3 catalogue. ssoBFT/VizieR/MPB checks come after.
++7. ESA and we use the same photometry: agreement is a method check, not independent confirmation.
+
+commit 122515174a0c3891c15ba156ee27ca93abe782c4
+Author: Oleg Tropynin
+Date:   2026-12-26 03:45:01 +0500
+
+    Record DR4 Results and Null Test on Asteroids Without an ESA Period
+    
+    Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+diff --git a/PROTOCOL.md b/PROTOCOL.md
+index 8432a74..ad710d0 100644
+--- a/PROTOCOL.md
++++ b/PROTOCOL.md
+@@ -15,3 +15,7 @@ Pipeline v3, frozen on DR3 (period3.py, calibrate2.py, choose_threshold.py uncha
+    Q4 Tier A periods for asteroids with no ESA DR4 period: count, TEST precision of the same kind of object.
+ 6. "New" means absent from LCDB, the six catalogues, ESA DR4 and our DR3 catalogue. ssoBFT/VizieR/MPB checks come after.
+ 7. ESA and we use the same photometry: agreement is a method check, not independent confirmation.
++
++## Post hoc addition (2026-12-26 03:44:59, after seeing Q1-Q4)
++The 5 % noise rule holds for the whole uncatalogued tier A (5 988), not for the 874 periods absent from ESA DR4, where
++noise would concentrate. Both nulls are therefore run on every solved asteroid without LCDB and without an ESA period.
+
+commit ac9bce73bf43bdf3c3bb7bd18b67d56a095cae5f
+Author: Oleg Tropynin
+Date:   2026-12-26 06:18:28 +0500
+
+    Freeze v4 Ellipsoid Search and Its Selection Rule
+    
+    Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+diff --git a/PROTOCOL.md b/PROTOCOL.md
+index ad710d0..2ca6723 100644
+--- a/PROTOCOL.md
++++ b/PROTOCOL.md
+@@ -19,3 +19,13 @@ Pipeline v3, frozen on DR3 (period3.py, calibrate2.py, choose_threshold.py uncha
+ ## Post hoc addition (2026-12-26 03:44:59, after seeing Q1-Q4)
+ The 5 % noise rule holds for the whole uncatalogued tier A (5 988), not for the 874 periods absent from ESA DR4, where
+ noise would concentrate. Both nulls are therefore run on every solved asteroid without LCDB and without an ESA period.
++
++## v4 (written 2026-12-26 06:18:28, before any v4 result on TEST or on uncatalogued asteroids)
++Reason: v3 spends ~10-15 parameters on season offsets. v4 (ell.py) is an ellipsoid with geometric scattering, linear at fixed pole.
++Development used TUNE only (800 of 10 375): v4 508-515 matches against 445 for v3; settings (floor 0.01-0.035, 12-24 poles) hardly matter.
++Frozen: 24 coarse poles, oversampling 2, floor 0.03, 12 minima refined, P 2-1000 h.
++Selection: one classifier for P(v4 period correct), trained on TUNE with cross-validation inside TUNE, from v4 and v3 features and
++their agreement. Two versions: S (without any ESA input) and S+E (adds agreement with the ESA DR4 period).
++Period reported: v4. Tier A threshold: the same null rule (noise <= 5 % of the uncatalogued tier A, 0.05 grid), nulls run through v3 and v4
++jointly on the same shuffled data, white and 1-day block. Accept v4 over v3 only if the TEST precision is not lower and the count is higher.
++TEST is read once, after the threshold is fixed. D&H 2026 is reported as a second check, never used for training.
+
+commit 9ddb546025fe720ba05aad396c2dc4c4bd0b8c78
+Author: Oleg Tropynin
+Date:   2026-12-26 06:24:17 +0500
+
+    Fix v4 Classifier Choice on Tuning Half
+    
+    Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+diff --git a/PROTOCOL.md b/PROTOCOL.md
+index 2ca6723..7aa2756 100644
+--- a/PROTOCOL.md
++++ b/PROTOCOL.md
+@@ -29,3 +29,7 @@ their agreement. Two versions: S (without any ESA input) and S+E (adds agreement
+ Period reported: v4. Tier A threshold: the same null rule (noise <= 5 % of the uncatalogued tier A, 0.05 grid), nulls run through v3 and v4
+ jointly on the same shuffled data, white and 1-day block. Accept v4 over v3 only if the TEST precision is not lower and the count is higher.
+ TEST is read once, after the threshold is fixed. D&H 2026 is reported as a second check, never used for training.
++
++Choice made on TUNE cross-validation (2026-12-26 06:24:17): version S (no ESA input), gradient-boosted trees (AUC 0.887; at 90 % precision keeps
++48.6 % of TUNE against 38.2 % for v3). S+E adds nothing and is dropped. Non-finite solutions count as unsolved, also in the nulls.
++TUNE objects get out-of-fold probabilities in the catalogue.
+
+commit 06c24629fef1ac2027729ca9f178361eccb75d28
+Author: Oleg Tropynin
+Date:   2026-12-26 07:18:51 +0500
+
+    Add v4 Results With Tuning-Based Threshold
+    
+    Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+diff --git a/PROTOCOL.md b/PROTOCOL.md
+index 7aa2756..706b50e 100644
+--- a/PROTOCOL.md
++++ b/PROTOCOL.md
+@@ -33,3 +33,8 @@ TEST is read once, after the threshold is fixed. D&H 2026 is reported as a secon
+ Choice made on TUNE cross-validation (2026-12-26 06:24:17): version S (no ESA input), gradient-boosted trees (AUC 0.887; at 90 % precision keeps
+ 48.6 % of TUNE against 38.2 % for v3). S+E adds nothing and is dropped. Non-finite solutions count as unsolved, also in the nulls.
+ TUNE objects get out-of-fold probabilities in the catalogue.
++
++## v4 outcome at the frozen rule, and the change (2026-12-26 07:18:23, after reading TEST once)
++Null rule gave 0.70: 37 235 periods, TEST 87.4 % (5461/6251) against 89.6 % for v3. The acceptance condition (precision not lower) FAILED.
++Change: tier A now also needs TUNE out-of-fold precision >= 90 % (threshold chosen on TUNE only); periods between 0.70 and that value are
++tier B. This makes the TEST figures below a second reading of TEST, for one new threshold that was not chosen on it.

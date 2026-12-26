@@ -3,8 +3,8 @@ H-matched control set of tier-A asteroids whose LCDB period has U >= 3- (truth f
 import csv, gzip, random, sys
 from collections import Counter
 
-CAT = "/Users/oleg/work/gaia-dr3-rotation-catalog/data"
-WD = "/Users/oleg/work/asteroid-research-workdir/dr3/data"
+CAT = "gaia-dr3-rotation-catalog/data"   # clone of the DR3 catalogue repository
+WD = "data"   # JPL ELEMENTS.NUMBR.gz
 OUT = sys.argv[1]
 
 
@@ -40,7 +40,7 @@ H = read_elements_H()
 lcdb = read_lcdb()
 cat = {int(r["number"]): r for r in csv.DictReader(open(f"{CAT}/gaia_dr3_rotation_periods.csv"))}
 cand = [r for r in csv.DictReader(open(f"{CAT}/novel_tierA_v2.csv"))]
-pilot = [r for r in csv.DictReader(open("/Users/oleg/work/gaia-asteroid-periods/data/candidates.csv"))]
+pilot = [r for r in csv.DictReader(open("gaia-asteroid-periods/data/candidates.csv"))]
 
 out = []
 for r in cand:

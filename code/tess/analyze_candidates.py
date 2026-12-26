@@ -10,7 +10,7 @@ ev_path, jobs_path, th_path, prefix = sys.argv[1:5]
 th = json.load(open(th_path))
 R, D_ALT, V_MAX = th["R"], th["D_ALT"], th["V_MAX"]
 sample = {int(r["number"]): r for r in csv.DictReader(open("data/sample.csv"))}
-cat = {int(r["number"]): r for r in csv.DictReader(open("/Users/oleg/work/gaia-dr3-rotation-catalog/data/gaia_dr3_rotation_periods.csv"))}
+cat = {int(r["number"]): r for r in csv.DictReader(open("gaia-dr3-rotation-catalog/data/gaia_dr3_rotation_periods.csv"))}
 vmed = {int(r["number"]): float(r["V_med"]) for r in csv.DictReader(open(jobs_path))}
 
 

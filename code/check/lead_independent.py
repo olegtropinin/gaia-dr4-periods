@@ -9,5 +9,5 @@ import calibrate2 as c
 for nm,m in(("LCDB",t.lc.notna()),("no LCDB",t.lc.isna())):
     for tag,k in(("any",t.table!=""),("no McNeill",~t.table.str.contains("McNeill")),("no McNeill/Durech",~t.table.str.contains("McNeill|Durech"))):
         g=t[m&k].groupby("number")[["o","e"]].any(); print(nm,tag,len(g),g.o.sum(),g.e.sum())
-cov=set(t.number); d["dh"]=d.durech2026_period_h.notna(); octo=set(pd.read_csv("/Users/oleg/work/gaia-tess-check/frozen/candidates_tess.csv").number)
+cov=set(t.number); d["dh"]=d.durech2026_period_h.notna(); octo=set(pd.read_csv(__import__("os").environ.get("DR4_REPO", ".") + "/code/tess/frozen/candidates_tess.csv").number)
 u=[n for n in d.index if n not in cov and not d.dh[n] and not(d.lcdb_period_h[n]==d.lcdb_period_h[n])]; v=[n for n in d.index if n not in cov and not d.dh[n] and d.lcdb_period_h[n]==d.lcdb_period_h[n] and not c.is_test(int(n))]; print("no source",len(u),"of which in October TESS",len(octo&set(u)),"TUNE only",len(v))

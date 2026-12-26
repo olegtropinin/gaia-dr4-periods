@@ -3,9 +3,9 @@ from common import *
 m = master(); rng = np.random.default_rng(1)
 def tess():
     out = {}
-    c = pd.read_csv(TESS + "/results/candidates_tess.csv"); c["sector"] = c.file.str.extract(r"_s(\d+)_")[0].astype(int)
+    c = pd.read_csv(TESS + "/frozen/candidates_tess.csv"); c["sector"] = c.file.str.extract(r"_s(\d+)_")[0].astype(int)
     for r in c.itertuples(): out[r.number] = (r.p_tess, r.sector)
-    e = pd.read_csv(TESS + "/results/eval_control.csv"); e = e[(e.status == "ok") & (e.dchi_alt >= 46.3)]     # frozen rule: detection 46.3, doubling 0.44
+    e = pd.read_csv(TESS + "/frozen/eval_control.csv"); e = e[(e.status == "ok") & (e.dchi_alt >= 46.3)]     # frozen rule: detection 46.3, doubling 0.44
     for r in e.itertuples(): out[r.number] = (2 * r.p_tess if r.dchi_half < .44 * r.dchi else r.p_tess, int(r.file.split("_s")[1].split("_")[0]))
     return out
 T = tess(); mc = lit("mcneill2023"); vv = lit("vavilov2025"); er = lit("erasmus2020")

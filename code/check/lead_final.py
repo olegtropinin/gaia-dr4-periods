@@ -1,6 +1,6 @@
 """Lead's own recount of the numbers added in the last revision (cwd = work directory)."""
 import pandas as pd, numpy as np, calibrate2 as c
-R="/Users/oleg/work/gaia-dr4-periods/"; C=pd.read_csv(R+"data/conflicts_with_esa.csv").set_index("number"); t=pd.read_csv(R+"tables/tess_check.csv").set_index("number"); oc=pd.read_csv("/Users/oleg/work/gaia-tess-check/frozen/candidates_tess.csv").set_index("number")
+R=__import__("os").environ.get("DR4_REPO", ".") + "/"; C=pd.read_csv(R+"data/conflicts_with_esa.csv").set_index("number"); t=pd.read_csv(R+"tables/tess_check.csv").set_index("number"); oc=pd.read_csv(__import__("os").environ.get("DR4_REPO", ".") + "/code/tess/frozen/candidates_tess.csv").set_index("number")
 a=pd.read_csv("catalog_v4.csv").set_index("number"); lc=pd.Series(c.load_lcdb()); test=pd.Series([c.is_test(int(n)) for n in a.index],a.index)
 near=lambda x,y:(x/y-1).abs()<.03
 d=C.index; L=lc.reindex(d); T=test[d]; print("TEST conflicts",near(C.period_h,L)[T&L.notna()].sum(),(T&L.notna()).sum())

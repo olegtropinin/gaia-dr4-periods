@@ -1,13 +1,13 @@
 """Loaders and helpers for the independent check of the v4 catalogue. Shares no code with select4.py.
 
-Run every script with /Users/oleg/work/asteroid-research-workdir/dr4 as the current directory.
+Run every script with the work directory (inputs and catalog_v4.csv, see README) as the current directory.
 """
 import csv, glob, math, os
 import numpy as np, pandas as pd, pyarrow.parquet as pq
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TAB, FIG = os.path.join(REPO, "tables"), os.path.join(REPO, "figures")
-TESS = "/Users/oleg/work/gaia-tess-check"
+TESS = os.path.join(REPO, "code", "tess")
 
 
 def wilson(k, n, z=1.959964):
