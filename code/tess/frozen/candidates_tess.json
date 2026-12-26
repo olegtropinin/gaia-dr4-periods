@@ -1,0 +1,91 @@
+{
+ "candidate": {
+  "attempted_V_le_max": 392,
+  "detected": 195,
+  "agree": 178,
+  "agreement": 0.913,
+  "wilson95": [
+   0.865,
+   0.945
+  ],
+  "relations": {
+   "match": 178,
+   "double": 3,
+   "differ": 14
+  },
+  "by_gaia_period": {
+   "2-10 h": {
+    "n": 135,
+    "agree": 121,
+    "wilson95": [
+     0.833,
+     0.937
+    ]
+   },
+   "10-30 h": {
+    "n": 39,
+    "agree": 37,
+    "wilson95": [
+     0.831,
+     0.986
+    ]
+   },
+   "30-100 h": {
+    "n": 21,
+    "agree": 20,
+    "wilson95": [
+     0.773,
+     0.992
+    ]
+   }
+  }
+ },
+ "pilot": {
+  "attempted_V_le_max": 9,
+  "detected": 2,
+  "agree": 2,
+  "agreement": 1.0,
+  "wilson95": [
+   0.342,
+   1.0
+  ],
+  "relations": {
+   "match": 2
+  },
+  "by_gaia_period": {
+   "2-10 h": {
+    "n": 2,
+    "agree": 2,
+    "wilson95": [
+     0.342,
+     1.0
+    ]
+   },
+   "10-30 h": {
+    "n": 0,
+    "agree": 0,
+    "wilson95": [
+     null,
+     null
+    ]
+   },
+   "30-100 h": {
+    "n": 0,
+    "agree": 0,
+    "wilson95": [
+     null,
+     null
+    ]
+   }
+  }
+ },
+ "control_baseline": {
+  "tess_vs_gaia": "79/85 = 92.9 %",
+  "tess_vs_lcdb": "77/85 = 90.6 %"
+ },
+ "thresholds": {
+  "R": 0.44,
+  "D_ALT": 46.3,
+  "V_MAX": 18.5
+ }
+}
