@@ -10,7 +10,7 @@ Rotation periods for 110,520 numbered asteroids, fitted to the epoch photometry 
 | no period published in DR4 | 4,239, of which 1,680 were found in no earlier catalogue checked |
 
 Author: Oleg Tropynin, independent researcher, Kazakhstan (ORCID 0009-0006-5431-4285).
-Status: v1.0.0. A paper describing the catalogue is in preparation; nothing here has been peer reviewed.
+Status: v1.0.0, DOI [10.5281/zenodo.25656767](https://doi.org/10.5281/zenodo.25656767) (all versions). A paper describing the catalogue is in preparation; nothing here has been peer reviewed.
 "Reviews" and "referees" in the commit messages are checks by AI agents during the work, not journal peer review.
 The catalogue supersedes the periods of the [DR3 catalogue](https://github.com/olegtropinin/gaia-dr3-rotation-catalog).
 

@@ -9,6 +9,7 @@ authors:
     orcid: "https://orcid.org/0009-0006-5431-4285"
 repository-code: "https://github.com/olegtropinin/gaia-dr4-periods"
 license: CC-BY-4.0
+doi: 10.5281/zenodo.25656767
 version: v1.0.0
 date-released: 2026-12-26
 keywords:
