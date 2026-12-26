@@ -2,6 +2,7 @@
 
 Objective as in the DR4 method paper: Lommel-Seeliger triaxial ellipsoid (Muinonen & Lumme 2015), linear phase slope,
 magnitude residuals weighted by 1/error (their Eq. 8), errors < 0.05 mag, no outlier rejection.
+The slope is bounded to 0.02-0.06 mag/deg, the range ESA accepts, and the frequency window is +-1.5/T at both periods.
 Usage (cwd = work directory): python 07_esa_objective.py <out.csv> <processes>
 """
 import csv, os, sys
@@ -11,7 +12,7 @@ from multiprocessing import Pool
 from scipy.optimize import least_squares
 
 
-def halfw(P, span): return max(1.5 / span, 24 * .003 / P ** 2)
+def halfw(P, span): return 1.5 / span          # same frequency window at both periods
 
 
 def LS(So,Eo,ba,ca):
@@ -36,11 +37,11 @@ def fit(args):
             for ba in(.6,.85):
                 tr=[]
                 for ph in np.arange(0,np.pi,np.pi/6):
-                    m=mags((f,lam,bet,ba,ba*.9,.02,ph),t,sv,ov,al); e=y-m; e=e-np.sum(e*sw**2); tr.append((np.sum((e*sw)**2),ph))
+                    m=mags((f,lam,bet,ba,ba*.9,.035,ph),t,sv,ov,al); e=y-m; e=e-np.sum(e*sw**2); tr.append((np.sum((e*sw)**2),ph))
                 ph=min(tr)[1]
                 def F(x):
                     m=mags((f+x[0]*st,lam+x[1],x[2],x[3],x[3]*x[4],x[5],x[6]),t,sv,ov,al); e=y-m; return (e-np.sum(e*sw**2))*sw
-                try: o=least_squares(F,[0,0,np.clip(bet,-1.5,1.5),ba,.9,.02,ph],bounds=([-60,-4,-1.57,.15,.15,-.02,-4],[60,4,1.57,1,1,.06,8]),x_scale=[1,.2,.2,.1,.1,.01,.2],max_nfev=40)
+                try: o=least_squares(F,[0,0,np.clip(bet,-1.5,1.5),ba,.9,.035,ph],bounds=([-60,-4,-1.57,.15,.15,.02,-4],[60,4,1.57,1,1,.06,8]),x_scale=[1,.2,.2,.1,.1,.01,.2],max_nfev=40)
                 except Exception: continue
                 if 2*o.cost<best[0]: best=(2*o.cost,24/(f+o.x[0]*st),*o.x[1:])
             if len(used)>=6: break
