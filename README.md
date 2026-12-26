@@ -11,6 +11,7 @@ Rotation periods for 110,520 numbered asteroids, fitted to the epoch photometry 
 
 Author: Oleg Tropynin, independent researcher, Kazakhstan (ORCID 0009-0006-5431-4285).
 Status: v1.0.0. A paper describing the catalogue is in preparation; nothing here has been peer reviewed.
+"Reviews" and "referees" in the commit messages are checks by AI agents during the work, not journal peer review.
 The catalogue supersedes the periods of the [DR3 catalogue](https://github.com/olegtropinin/gaia-dr3-rotation-catalog).
 
 ## How reliable the periods are
