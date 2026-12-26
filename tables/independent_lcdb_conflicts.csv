@@ -1,0 +1,8 @@
+source,n,with_ours,with_LCDB
+McNeill 2023 (TESS),119,46,4
+Vavilov & Carry 2025 (TESS),153,88,12
+Erasmus 2020 (ATLAS),114,14,99
+own TESS check,1,1,0
+"own TESS check, without sectors 27/39/55/65",1,1,0
+"McNeill and Vavilov & Carry, where both agree",43,42,0
+D&H 2026,352,350,2

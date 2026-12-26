@@ -1,0 +1,63 @@
+kind,sample,correct,n,pct,lo95,hi95
+tier,tier A,4391,4915,89.3,88.4,90.2
+tier,"tier A, U>=3-",1145,1192,96.1,94.8,97.0
+period,"tier A, 2-2.4 h",2,3,66.7,20.8,93.9
+period,"tier A, 2.4-3 h",144,171,84.2,78.0,88.9
+period,"tier A, 2.4-3 h, U>=3-",53,54,98.1,90.2,99.7
+period,"tier A, 3-4 h",460,529,87.0,83.8,89.6
+period,"tier A, 3-4 h, U>=3-",156,162,96.3,92.2,98.3
+period,"tier A, 4-6 h",1236,1361,90.8,89.2,92.2
+period,"tier A, 4-6 h, U>=3-",326,332,98.2,96.1,99.2
+period,"tier A, 6-10 h",1361,1502,90.6,89.0,92.0
+period,"tier A, 6-10 h, U>=3-",351,371,94.6,91.8,96.5
+period,"tier A, 10-20 h",929,1049,88.6,86.5,90.3
+period,"tier A, 10-20 h, U>=3-",219,228,96.1,92.7,97.9
+period,"tier A, 20-50 h",228,261,87.4,82.8,90.9
+period,"tier A, 20-50 h, U>=3-",37,41,90.2,77.5,96.1
+period,"tier A, 50-100 h",31,39,79.5,64.5,89.2
+period,"tier A, 50-100 h, U>=3-",3,4,75.0,30.1,95.4
+transits,"tier A, 25-29 transits",149,166,89.8,84.2,93.5
+transits,"tier A, 30-39 transits",678,762,89.0,86.6,91.0
+transits,"tier A, 40-49 transits",1065,1192,89.3,87.5,91.0
+transits,"tier A, 50-59 transits",1050,1174,89.4,87.5,91.1
+transits,"tier A, 60-79 transits",1143,1285,88.9,87.1,90.5
+transits,"tier A, 80-998 transits",306,336,91.1,87.5,93.7
+ESA,"tier A, ESA period agrees",3709,4126,89.9,88.9,90.8
+ESA,"tier A, ESA period agrees, U>=3-",992,1034,95.9,94.6,97.0
+ESA,"tier A, ESA period differs",254,294,86.4,82.0,89.8
+ESA,"tier A, ESA period differs, U>=3-",86,88,97.7,92.1,99.4
+ESA,"tier A, no ESA period",428,495,86.5,83.2,89.2
+ESA,"tier A, no ESA period, U>=3-",67,70,95.7,88.1,98.5
+tier,tier B,1070,1336,80.1,77.9,82.1
+tier,"tier B, U>=3-",210,228,92.1,87.9,94.9
+period,"tier B, 2-2.4 h",1,3,33.3,6.1,79.2
+period,"tier B, 2.4-3 h",69,89,77.5,67.8,85.0
+period,"tier B, 2.4-3 h, U>=3-",27,27,100.0,87.5,100.0
+period,"tier B, 3-4 h",135,171,78.9,72.2,84.4
+period,"tier B, 3-4 h, U>=3-",31,33,93.9,80.4,98.3
+period,"tier B, 4-6 h",180,216,83.3,77.8,87.7
+period,"tier B, 4-6 h, U>=3-",37,42,88.1,75.0,94.8
+period,"tier B, 6-10 h",156,184,84.8,78.9,89.3
+period,"tier B, 6-10 h, U>=3-",39,42,92.9,81.0,97.5
+period,"tier B, 10-20 h",136,178,76.4,69.7,82.0
+period,"tier B, 10-20 h, U>=3-",28,30,93.3,78.7,98.2
+period,"tier B, 20-50 h",212,273,77.7,72.4,82.2
+period,"tier B, 20-50 h, U>=3-",36,40,90.0,76.9,96.0
+period,"tier B, 50-100 h",181,222,81.5,75.9,86.1
+period,"tier B, 50-100 h, U>=3-",12,14,85.7,60.1,96.0
+transits,"tier B, 25-29 transits",81,92,88.0,79.8,93.2
+transits,"tier B, 30-39 transits",202,255,79.2,73.8,83.7
+transits,"tier B, 40-49 transits",249,316,78.8,74.0,82.9
+transits,"tier B, 50-59 transits",227,281,80.8,75.8,85.0
+transits,"tier B, 60-79 transits",251,313,80.2,75.4,84.2
+transits,"tier B, 80-998 transits",60,79,75.9,65.5,84.0
+ESA,"tier B, ESA period agrees",710,876,81.1,78.3,83.5
+ESA,"tier B, ESA period agrees, U>=3-",134,145,92.4,86.9,95.7
+ESA,"tier B, ESA period differs",108,126,85.7,78.5,90.8
+ESA,"tier B, ESA period differs, U>=3-",29,32,90.6,75.8,96.8
+ESA,"tier B, no ESA period",252,334,75.4,70.6,79.8
+ESA,"tier B, no ESA period, U>=3-",47,51,92.2,81.5,96.9
+arbitrated,"tier A, D&H 2026 arbitrates (upper side)",4740,4915,96.4,95.9,96.9
+arbitrated,"tier A in D&H 2026, vs LCDB",3134,3486,89.9,88.9,90.9
+arbitrated,"tier A not in D&H 2026, vs LCDB",1257,1429,88.0,86.2,89.5
+arbitrated,"tier A not in D&H 2026, vs LCDB U>=3-",215,225,95.6,92.0,97.6

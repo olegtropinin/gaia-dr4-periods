@@ -1,0 +1,9 @@
+source,n,ours,esa
+LCDB U>=3- (held-out half),17,16,0
+LCDB U=2 (held-out half),77,59,0
+McNeill 2023 (TESS),91,26,1
+Vavilov & Carry 2025 (TESS),71,62,0
+Erasmus 2020 (ATLAS),14,9,0
+own TESS check,4,2,0
+"own TESS check, without sectors 27/39/55/65",3,2,0
+"McNeill and Vavilov & Carry, where both agree",23,23,0

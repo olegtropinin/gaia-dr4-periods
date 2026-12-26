@@ -1,0 +1,52 @@
+sample,tolerance,agree,n,pct,lo95,hi95
+"tier A, TEST",0.01,4285,4915,87.18,86.22,88.09
+"tier A, TEST, U>=3-",0.01,1129,1192,94.71,93.29,95.85
+"tier B, TEST",0.01,1010,1336,75.6,73.22,77.83
+"all v4, TEST",0.01,6242,10524,59.31,58.37,60.25
+"v4, TEST with ESA period",0.01,5279,7504,70.35,69.31,71.37
+"ESA, same asteroids",0.01,4883,7504,65.07,63.99,66.14
+"v4, same, U>=3-",0.01,1376,1702,80.85,78.91,82.65
+"ESA, same, U>=3-",0.01,1279,1702,75.15,73.04,77.14
+tier A vs D&H26,0.01,15407,15416,99.94,99.89,99.97
+1688 conflicts: ours vs D&H26,0.01,990,991,99.9,99.43,99.98
+1688 conflicts: ESA vs D&H26,0.01,1,991,0.1,0.02,0.57
+1688 conflicts: ours vs LCDB TEST,0.01,251,294,85.37,80.88,88.96
+1688 conflicts: ESA vs LCDB TEST,0.01,0,294,0.0,0.0,1.29
+conflicts at this tol: ours vs LCDB TEST,0.01,268,315,85.08,80.72,88.59
+conflicts at this tol: ESA vs LCDB TEST,0.01,0,315,0.0,0.0,1.2
+conflicts at this tol: ours vs D&H26,0.01,1057,1058,99.91,99.47,99.98
+conflicts at this tol: ESA vs D&H26,0.01,1,1058,0.09,0.02,0.53
+"tier A, TEST",0.02,4360,4915,88.71,87.79,89.56
+"tier A, TEST, U>=3-",0.02,1141,1192,95.72,94.42,96.73
+"tier B, TEST",0.02,1050,1336,78.59,76.31,80.71
+"all v4, TEST",0.02,6489,10524,61.66,60.73,62.58
+"v4, TEST with ESA period",0.02,5472,7504,72.92,71.9,73.91
+"ESA, same asteroids",0.02,5078,7504,67.67,66.6,68.72
+"v4, same, U>=3-",0.02,1403,1702,82.43,80.55,84.17
+"ESA, same, U>=3-",0.02,1309,1702,76.91,74.85,78.85
+tier A vs D&H26,0.02,15407,15416,99.94,99.89,99.97
+1688 conflicts: ours vs D&H26,0.02,990,991,99.9,99.43,99.98
+1688 conflicts: ESA vs D&H26,0.02,1,991,0.1,0.02,0.57
+1688 conflicts: ours vs LCDB TEST,0.02,254,294,86.39,82.0,89.85
+1688 conflicts: ESA vs LCDB TEST,0.02,0,294,0.0,0.0,1.29
+conflicts at this tol: ours vs LCDB TEST,0.02,261,303,86.14,81.79,89.58
+conflicts at this tol: ESA vs LCDB TEST,0.02,0,303,0.0,0.0,1.25
+conflicts at this tol: ours vs D&H26,0.02,1018,1019,99.9,99.45,99.98
+conflicts at this tol: ESA vs D&H26,0.02,2,1019,0.2,0.05,0.71
+"tier A, TEST",0.03,4391,4915,89.34,88.45,90.17
+"tier A, TEST, U>=3-",0.03,1145,1192,96.06,94.8,97.02
+"tier B, TEST",0.03,1070,1336,80.09,77.86,82.14
+"all v4, TEST",0.03,6625,10524,62.95,62.02,63.87
+"v4, TEST with ESA period",0.03,5559,7504,74.08,73.08,75.06
+"ESA, same asteroids",0.03,5168,7504,68.87,67.81,69.91
+"v4, same, U>=3-",0.03,1414,1702,83.08,81.22,84.79
+"ESA, same, U>=3-",0.03,1320,1702,77.56,75.51,79.47
+tier A vs D&H26,0.03,15407,15416,99.94,99.89,99.97
+1688 conflicts: ours vs D&H26,0.03,990,991,99.9,99.43,99.98
+1688 conflicts: ESA vs D&H26,0.03,3,991,0.3,0.1,0.89
+1688 conflicts: ours vs LCDB TEST,0.03,254,294,86.39,82.0,89.85
+1688 conflicts: ESA vs LCDB TEST,0.03,0,294,0.0,0.0,1.29
+conflicts at this tol: ours vs LCDB TEST,0.03,254,294,86.39,82.0,89.85
+conflicts at this tol: ESA vs LCDB TEST,0.03,0,294,0.0,0.0,1.29
+conflicts at this tol: ours vs D&H26,0.03,990,991,99.9,99.43,99.98
+conflicts at this tol: ESA vs D&H26,0.03,3,991,0.3,0.1,0.89

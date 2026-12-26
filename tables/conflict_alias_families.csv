@@ -1,0 +1,9 @@
+relation,value_per_day,n,chance_mean,chance_sd,median_value
+F_ESA - F_ours,-16,32,5.6,2.4,-16.0061
+F_ESA - F_ours,-12,217,11.6,3.4,-12.0017
+F_ESA - F_ours,-4,6,7.0,2.6,-3.9835
+F_ESA + F_ours,12,123,9.6,3.0,12.0021
+F_ESA + F_ours,16,50,12.9,3.6,15.9891
+F_ESA + F_ours,20,9,8.2,2.9,19.9845
+F_ESA + F_ours,24,10,4.1,2.0,23.9876
+F_ESA + F_ours,28,64,2.4,1.5,27.9905

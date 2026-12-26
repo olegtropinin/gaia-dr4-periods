@@ -1,0 +1,27 @@
+quantity,recomputed,brief,status
+transits,7123579,7123579,OK
+asteroids,338738,338738,OK
+>=25 transits,111145,111145,OK
+ESA periods,55510,55510,OK
+solved,110520,110520,OK
+tier A,25299,25299,OK
+tier B,11936,11936,OK
+TEST tier A,4391/4915,4391/4915,OK
+TEST tier A U>=3-,1145/1192,1145/1192,OK
+TEST tier B,1070/1336,1070/1336,OK
+TEST all,6625/10524,6625/10524,OK
+TEST at 0.70,5461/6251,5461/6251,OK
+TEST common n,7504,7504,OK
+common ours,5559/7504,5559/7504,OK
+common ESA,5168/7504,5168/7504,OK
+D&H26 tier A,15407/15416,15407/15416,OK
+conflicts,1688,1688,OK
+conflicts D&H ours,990/991,990/991,OK
+conflicts D&H ESA,3/991,3/991,OK
+conflicts TEST ours,254/294,254/294,OK
+conflicts TEST ESA,0/294,0/294,OK
+disagree file = conflicts,1,1,OK
+spin sense |beta|>=20,14814/14849,14814/14849,OK
+"new, no ESA",1680,1680,OK
+new file identical,1,1,OK
+"uncatalogued, no ESA, solved",49076,49076,OK
