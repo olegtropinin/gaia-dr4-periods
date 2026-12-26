@@ -1,7 +1,11 @@
 # Rotation periods of asteroids from Gaia DR4 photometry
 
 Rotation periods for 110,520 numbered asteroids, fitted to the epoch photometry of Gaia Data Release 4 (DR4).
-**25,299 of them are high-confidence (tier A).** They divide into three groups:
+**25,299 of them are high-confidence (tier A).**
+
+**[Download the list of the 25,299 high-confidence periods (CSV)](https://github.com/olegtropinin/gaia-dr4-periods/raw/main/data/high_confidence_periods.csv)**
+
+They divide into three groups:
 
 | Tier-A periods | Asteroids |
 |---|---|
@@ -10,7 +14,7 @@ Rotation periods for 110,520 numbered asteroids, fitted to the epoch photometry 
 | no period published in DR4 | 4,239, of which 1,680 were found in no earlier catalogue checked |
 
 Author: Oleg Tropynin, independent researcher, Kazakhstan (ORCID 0009-0006-5431-4285).
-Status: v1.0.0, DOI [10.5281/zenodo.25656767](https://doi.org/10.5281/zenodo.25656767) (all versions). A paper describing the catalogue is in preparation; nothing here has been peer reviewed.
+Status: v1.0.1, DOI [10.5281/zenodo.25656767](https://doi.org/10.5281/zenodo.25656767) (all versions). A paper describing the catalogue is in preparation; nothing here has been peer reviewed.
 "Reviews" and "referees" in the commit messages are checks by AI agents during the work, not journal peer review.
 The catalogue supersedes the periods of the [DR3 catalogue](https://github.com/olegtropinin/gaia-dr3-rotation-catalog).
 
@@ -43,7 +47,8 @@ Read this before use:
 
 | Path | Content |
 |---|---|
-| `data/gaia_dr4_periods.csv` | all 110,520 solved asteroids |
+| **`data/high_confidence_periods.csv`** | **the 25,299 high-confidence (tier A) periods; start here** |
+| `data/gaia_dr4_periods.csv` | all 110,520 solved asteroids, reliable or not |
 | `data/conflicts_with_esa.csv` | the 1,688 conflicts, with the residuals of the DR4 objective at both periods |
 | `data/candidates_new.csv` | the 1,680 candidates |
 | `PROTOCOL.md`, `PROTOCOL_TESS.md` | analysis rules, with the times at which they were written |
@@ -60,6 +65,7 @@ The protocols were dated in a local repository. They were not registered with a 
 |---|---|
 | `period_h`, `period_err_h` | sidereal period and its error (h); the error is given for tiers A and B and does not include the risk of a wrong minimum |
 | `prob_correct`, `tier` | probability q that the period is right; A: q >= 0.833 and P < 100 h, B: 0.70 <= q < 0.833 and P < 100 h |
+| `group` | `high_confidence_periods.csv` only: `agrees_with_dr4` (19,372), `differs_from_dr4` (1,688), `new_candidate` (1,680), `not_in_dr4_published_elsewhere` (2,559; the earlier period may differ from ours) |
 | `spin_sense` | 1 prograde, -1 retrograde |
 | `unphysical_axes` | 1 if no ellipsoid with a >= b >= c > 0 gives the fitted coefficients; the period is still valid |
 | `amplitude_mag` | peak-to-peak model amplitude; empty for 202 tier-A rows, do not use above 2 mag |

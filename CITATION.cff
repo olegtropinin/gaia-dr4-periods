@@ -10,7 +10,7 @@ authors:
 repository-code: "https://github.com/olegtropinin/gaia-dr4-periods"
 license: CC-BY-4.0
 doi: 10.5281/zenodo.25656767
-version: v1.0.0
+version: v1.0.1
 date-released: 2026-12-26
 keywords:
   - asteroid rotation
